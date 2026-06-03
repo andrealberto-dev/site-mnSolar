@@ -18,7 +18,7 @@
 }
 
 .cf-hero::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -1px;
   left: 0;
@@ -143,7 +143,9 @@
 .flow-step.active .flow-step__node {
   border-color: var(--color-primary);
   background-color: var(--color-primary);
-  box-shadow: 0 0 0 6px rgba(61, 190, 90, 0.2), var(--shadow-lg);
+  box-shadow:
+    0 0 0 6px rgba(61, 190, 90, 0.2),
+    var(--shadow-lg);
   transform: scale(1.08);
 }
 
@@ -198,7 +200,12 @@
   .flow-connector__line {
     width: 100%;
     height: 3px;
-    background: linear-gradient(90deg, var(--color-border) 0%, var(--color-primary) 50%, var(--color-border) 100%);
+    background: linear-gradient(
+      90deg,
+      var(--color-border) 0%,
+      var(--color-primary) 50%,
+      var(--color-border) 100%
+    );
     position: relative;
     overflow: visible;
   }
@@ -227,7 +234,12 @@
   .flow-connector__line {
     width: 3px;
     height: 100%;
-    background: linear-gradient(180deg, var(--color-border) 0%, var(--color-primary) 50%, var(--color-border) 100%);
+    background: linear-gradient(
+      180deg,
+      var(--color-border) 0%,
+      var(--color-primary) 50%,
+      var(--color-border) 100%
+    );
   }
 
   .flow-connector__particle {
@@ -244,17 +256,37 @@
 }
 
 @keyframes flowRight {
-  from { left: -6px; opacity: 0; }
-  20%  { opacity: 1; }
-  80%  { opacity: 1; }
-  to   { left: calc(100% - 4px); opacity: 0; }
+  from {
+    left: -6px;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    left: calc(100% - 4px);
+    opacity: 0;
+  }
 }
 
 @keyframes flowDown {
-  from { top: -6px; opacity: 0; }
-  20%  { opacity: 1; }
-  80%  { opacity: 1; }
-  to   { top: calc(100% - 4px); opacity: 0; }
+  from {
+    top: -6px;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    top: calc(100% - 4px);
+    opacity: 0;
+  }
 }
 
 /* Detail panel — shown when a step is active */
@@ -273,8 +305,14 @@
 }
 
 @keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .flow-detail__header {
@@ -360,6 +398,11 @@
   }
 }
 
+.beneficios__subtitle {
+  margin-bottom: 2rem;
+  margin-inline: 0;
+}
+
 .beneficios__cards {
   display: flex;
   flex-direction: column;
@@ -374,7 +417,9 @@
   gap: var(--space-4);
   align-items: flex-start;
   border: 1px solid var(--color-border);
-  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .beneficio-card:hover {
@@ -454,7 +499,11 @@
 
 .roi-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-primary-light)
+  );
   border-radius: var(--radius-full);
   width: 0;
   transition: width 1.2s ease;
@@ -530,7 +579,9 @@
   height: 24px;
   flex-shrink: 0;
   color: var(--color-text-muted);
-  transition: transform var(--transition-base), color var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    color var(--transition-base);
 }
 
 .faq-item.open .faq-item__icon {
@@ -541,7 +592,9 @@
 .faq-item__answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height var(--transition-slow), padding var(--transition-base);
+  transition:
+    max-height var(--transition-slow),
+    padding var(--transition-base);
   padding-inline: var(--space-6);
 }
 

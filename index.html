@@ -1,793 +1,1262 @@
-<!DOCTYPE html>
+<!doctype html>
 <!--
   index.html — Homepage (página inicial) do site institucional da MN Solar
   Contém: Navbar, Hero, Sobre, Serviços, CTA, Contato e Footer.
   Idioma: Português (Brasil)
 -->
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- SEO -->
-  <meta name="description" content="MN Solar — Especialistas em Energia Fotovoltaica, Aquecedor Solar, Climatização e Eletricista no Sul de Minas Gerais. Solicite um orçamento gratuito." />
-  <meta name="keywords" content="energia solar, fotovoltaica, aquecedor solar, climatização, eletricista, Sul de Minas, Serrania MG" />
-  <meta name="author" content="MN Solar" />
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="MN Solar — Especialistas em Energia Fotovoltaica, Aquecedor Solar, Climatização e Eletricista no Sul de Minas Gerais. Solicite um orçamento gratuito."
+    />
+    <meta
+      name="keywords"
+      content="energia solar, fotovoltaica, aquecedor solar, climatização, eletricista, Sul de Minas, Serrania MG"
+    />
+    <meta name="author" content="MN Solar" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="MN Solar — Energia Solar e Serviços Elétricos no Sul de Minas" />
-  <meta property="og:description" content="Mais de 12 anos de experiência em aquecimento solar e energia fotovoltaica. Atendemos toda a região do Sul de Minas Gerais." />
-  <meta property="og:type" content="website" />
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="MN Solar — Energia Solar e Serviços Elétricos no Sul de Minas"
+    />
+    <meta
+      property="og:description"
+      content="Mais de 12 anos de experiência em aquecimento solar e energia fotovoltaica. Atendemos toda a região do Sul de Minas Gerais."
+    />
+    <meta property="og:type" content="website" />
 
-  <!-- Content Security Policy -->
-  <meta http-equiv="Content-Security-Policy" content="
+    <!-- Content Security Policy -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
     default-src 'self';
     script-src 'self';
     style-src 'self' https://fonts.googleapis.com;
     font-src 'self' https://fonts.gstatic.com;
     img-src 'self' data:;
     connect-src 'self';
-  " />
+  "
+    />
 
-  <title>MN Solar — Energia Solar e Serviços Elétricos no Sul de Minas</title>
+    <title>MN Solar — Energia Solar e Serviços Elétricos no Sul de Minas</title>
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+    <link
+      rel="shortcut icon"
+      href="assets/images/favicon.ico"
+      type="image/x-icon"
+    />
 
-  <!-- Stylesheets (order matters: variables → global → components → page) -->
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/global.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/index.css" />
-</head>
-<body>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-<!-- =========================================================
+    <!-- Stylesheets (order matters: variables → global → components → page) -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <!-- =========================================================
      NAVBAR — sticky, fixed to top
      ========================================================= -->
-<header class="navbar" role="banner">
-  <div class="container">
-    <div class="navbar__inner">
+    <header class="navbar" role="banner">
+      <div class="container">
+        <div class="navbar__inner">
+          <!-- Logo -->
+          <a href="#inicio" class="navbar__logo" aria-label="MN Solar — Início">
+            <img
+              src="assets/images/logo-dark.png"
+              class="navbar__logo-img"
+              alt="MN Solar"
+            />
+            <span class="navbar__logo-text">MN <span>Solar</span></span>
+          </a>
 
-      <!-- Logo -->
-      <a href="#inicio" class="navbar__logo" aria-label="MN Solar — Início">
-        <!-- Solar icon SVG inline -->
-        <svg class="navbar__logo-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="19" cy="19" r="19" fill="#3DBE5A" opacity="0.12"/>
-          <circle cx="19" cy="19" r="7" fill="#3DBE5A"/>
-          <!-- Sun rays -->
-          <line x1="19" y1="5" x2="19" y2="9" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="19" y1="29" x2="19" y2="33" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="5" y1="19" x2="9" y2="19" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="29" y1="19" x2="33" y2="19" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="9.22" y1="9.22" x2="12.05" y2="12.05" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="25.95" y1="25.95" x2="28.78" y2="28.78" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="9.22" y1="28.78" x2="12.05" y2="25.95" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="25.95" y1="12.05" x2="28.78" y2="9.22" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-        <span class="navbar__logo-text">MN <span>Solar</span></span>
-      </a>
+          <!-- Desktop nav links -->
+          <nav
+            class="navbar__nav"
+            role="navigation"
+            aria-label="Menu principal"
+          >
+            <a href="#inicio" class="navbar__nav-link">Início</a>
+            <a href="#sobre" class="navbar__nav-link">Sobre</a>
+            <a href="#servicos" class="navbar__nav-link">Serviços</a>
+            <a href="pages/como-funciona.html" class="navbar__nav-link"
+              >Como Funciona</a
+            >
+            <a href="pages/simulador.html" class="navbar__nav-link"
+              >Simulador</a
+            >
+            <a href="#contato" class="navbar__nav-link">Contato</a>
+          </nav>
 
-      <!-- Desktop nav links -->
-      <nav class="navbar__nav" role="navigation" aria-label="Menu principal">
-        <a href="#inicio"   class="navbar__nav-link">Início</a>
-        <a href="#sobre"    class="navbar__nav-link">Sobre</a>
-        <a href="#servicos" class="navbar__nav-link">Serviços</a>
-        <a href="pages/como-funciona.html" class="navbar__nav-link">Como Funciona</a>
-        <a href="#contato"  class="navbar__nav-link">Contato</a>
-      </nav>
+          <!-- CTA + hamburger -->
+          <div class="navbar__actions">
+            <a
+              href="https://wa.me/5535988982793"
+              class="btn btn-whatsapp btn-sm"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Fale conosco pelo WhatsApp"
+            >
+              <!-- WhatsApp icon -->
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              WhatsApp
+            </a>
 
-      <!-- CTA + hamburger -->
-      <div class="navbar__actions">
-        <a href="https://wa.me/5535988982793" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp">
-          <!-- WhatsApp icon -->
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          WhatsApp
-        </a>
+            <!-- Hamburger button (mobile only) -->
+            <button
+              class="navbar__hamburger"
+              aria-label="Abrir menu"
+              aria-expanded="false"
+              aria-controls="mobileMenu"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
 
-        <!-- Hamburger button (mobile only) -->
-        <button class="navbar__hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        <!-- Mobile menu -->
+        <nav
+          id="mobileMenu"
+          class="navbar__mobile-menu"
+          aria-label="Menu mobile"
+        >
+          <a href="#inicio" class="navbar__mobile-link">Início</a>
+          <a href="#sobre" class="navbar__mobile-link">Sobre</a>
+          <a href="#servicos" class="navbar__mobile-link">Serviços</a>
+          <a href="pages/como-funciona.html" class="navbar__mobile-link"
+            >Como Funciona</a
+          >
+          <a href="pages/simulador.html" class="navbar__mobile-link"
+            >Simulador</a
+          >
+          <a href="#contato" class="navbar__mobile-link">Contato</a>
+          <a
+            href="https://wa.me/5535988982793"
+            class="navbar__mobile-link btn btn-whatsapp"
+            style="margin: 0.5rem 1.5rem 0.25rem; text-align: center"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+        </nav>
       </div>
-    </div>
+    </header>
 
-    <!-- Mobile menu -->
-    <nav id="mobileMenu" class="navbar__mobile-menu" aria-label="Menu mobile">
-      <a href="#inicio"   class="navbar__mobile-link">Início</a>
-      <a href="#sobre"    class="navbar__mobile-link">Sobre</a>
-      <a href="#servicos" class="navbar__mobile-link">Serviços</a>
-      <a href="pages/como-funciona.html" class="navbar__mobile-link">Como Funciona</a>
-      <a href="#contato"  class="navbar__mobile-link">Contato</a>
-      <a href="https://wa.me/5535988982793" class="navbar__mobile-link btn btn-whatsapp" style="margin: 0.5rem 1.5rem 0.25rem; text-align:center;" target="_blank" rel="noopener noreferrer">
-        WhatsApp
-      </a>
-    </nav>
-  </div>
-</header>
-
-<!-- =========================================================
+    <!-- =========================================================
      HERO SECTION
      ========================================================= -->
-<section id="inicio" class="hero" data-section="inicio" aria-label="Seção inicial">
-  <!-- Background image -->
-  <div class="hero__bg" role="img" aria-label="Vista aérea de casa com painéis solares"></div>
-  <!-- Overlay for text contrast -->
-  <div class="hero__overlay" aria-hidden="true"></div>
+    <section
+      id="inicio"
+      class="hero"
+      data-section="inicio"
+      aria-label="Seção inicial"
+    >
+      <!-- Background image -->
+      <div
+        class="hero__bg"
+        role="img"
+        aria-label="Vista aérea de casa com painéis solares"
+      ></div>
+      <!-- Overlay for text contrast -->
+      <div class="hero__overlay" aria-hidden="true"></div>
 
-  <div class="container">
-    <div class="hero__content" data-reveal>
-      <!-- Eyebrow badge -->
-      <div class="hero__eyebrow">
-        <span class="hero__eyebrow-dot" aria-hidden="true"></span>
-        Energia Solar no Sul de Minas Gerais
+      <div class="container">
+        <div class="hero__content" data-reveal>
+          <!-- Eyebrow badge -->
+          <div class="hero__eyebrow">
+            <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+            Energia Solar no Sul de Minas Gerais
+          </div>
+
+          <!-- Main headline -->
+          <h1 class="hero__title">
+            Energia limpa e<br />
+            <span class="hero__title-highlight">economia real</span><br />
+            para sua casa ou empresa
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="hero__subtitle">
+            Especialistas em Energia Fotovoltaica, Aquecedor Solar, Climatização
+            e Eletricista. Mais de 12 anos de experiência atendendo toda a
+            região do Sul de Minas.
+          </p>
+
+          <!-- Call to action buttons -->
+          <div class="hero__actions">
+            <a href="#contato" class="btn btn-primary btn-lg">
+              Solicitar Orçamento Gratuito
+            </a>
+            <a href="pages/simulador.html" class="btn btn-outline-white btn-lg">
+              Simular minha economia
+            </a>
+          </div>
+        </div>
       </div>
 
-      <!-- Main headline -->
-      <h1 class="hero__title">
-        Energia limpa e<br>
-        <span class="hero__title-highlight">economia real</span><br>
-        para sua casa ou empresa
-      </h1>
-
-      <!-- Subheadline -->
-      <p class="hero__subtitle">
-        Especialistas em Energia Fotovoltaica, Aquecedor Solar, Climatização e
-        Eletricista. Mais de 12 anos de experiência atendendo toda a região
-        do Sul de Minas.
-      </p>
-
-      <!-- Call to action buttons -->
-      <div class="hero__actions">
-        <a href="#contato" class="btn btn-primary btn-lg">
-          Solicitar Orçamento Gratuito
-        </a>
-        <a href="pages/como-funciona.html" class="btn btn-outline-white btn-lg">
-          Como Funciona
-        </a>
+      <!-- Scroll indicator -->
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <svg
+          class="hero__scroll-arrow"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- Scroll indicator -->
-  <div class="hero__scroll-indicator" aria-hidden="true">
-    <svg class="hero__scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="6 9 12 15 18 9"></polyline>
-    </svg>
-  </div>
-</section>
-
-<!-- =========================================================
+    <!-- =========================================================
      SOBRE (ABOUT) SECTION
      ========================================================= -->
-<section id="sobre" class="sobre section" data-section="sobre" aria-label="Sobre a MN Solar">
-  <div class="container">
-    <div class="sobre__grid">
+    <section
+      id="sobre"
+      class="sobre section"
+      data-section="sobre"
+      aria-label="Sobre a MN Solar"
+    >
+      <div class="container">
+        <div class="sobre__grid">
+          <!-- Image side -->
+          <div class="sobre__image-wrapper" data-reveal>
+            <img
+              src="assets/images/sobre-tecnico.jpeg"
+              alt="Técnico da MN Solar instalando painéis solares em telhado residencial"
+              class="sobre__image"
+              loading="lazy"
+              width="600"
+              height="450"
+            />
+            <!-- Badge overlay -->
+            <div class="sobre__image-badge">
+              <span class="sobre__image-badge-value">+12</span>
+              <span class="sobre__image-badge-label">anos de experiência</span>
+            </div>
+          </div>
 
-      <!-- Image side -->
-      <div class="sobre__image-wrapper" data-reveal>
-        <img
-          src="assets/images/sobre-tecnico.jpeg"
-          alt="Técnico da MN Solar instalando painéis solares em telhado residencial"
-          class="sobre__image"
-          loading="lazy"
-          width="600"
-          height="450"
-        />
-        <!-- Badge overlay -->
-        <div class="sobre__image-badge">
-          <span class="sobre__image-badge-value">+12</span>
-          <span class="sobre__image-badge-label">anos de experiência</span>
+          <!-- Text side -->
+          <div class="sobre__text" data-reveal>
+            <span class="section-label">Quem somos</span>
+            <h2 class="section-title">
+              Tradição e inovação a serviço da energia solar
+            </h2>
+            <p class="section-subtitle">
+              A MN Solar nasceu da paixão por energia limpa e pela missão de
+              levar soluções acessíveis e eficientes para residências e empresas
+              do Sul de Minas Gerais. Com mais de 12 anos de experiência em
+              aquecimento solar e mais de 3 anos atuando com energia
+              fotovoltaica, climatização e eletricista, somos referência na
+              região.
+            </p>
+
+            <!-- Feature list -->
+            <ul class="sobre__features" aria-label="Diferenciais da MN Solar">
+              <li class="sobre__feature-item">
+                <span class="sobre__feature-icon" aria-hidden="true">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                Equipe técnica qualificada e certificada
+              </li>
+              <li class="sobre__feature-item">
+                <span class="sobre__feature-icon" aria-hidden="true">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                Atendimento residencial e empresarial em toda a região
+              </li>
+              <li class="sobre__feature-item">
+                <span class="sobre__feature-icon" aria-hidden="true">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                Projetos personalizados para cada necessidade
+              </li>
+              <li class="sobre__feature-item">
+                <span class="sobre__feature-icon" aria-hidden="true">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                Suporte e manutenção pós-instalação garantidos
+              </li>
+            </ul>
+
+            <a href="#contato" class="btn btn-primary"
+              >Fale com um especialista</a
+            >
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Text side -->
-      <div class="sobre__text" data-reveal>
-        <span class="section-label">Quem somos</span>
-        <h2 class="section-title">Tradição e inovação a serviço da energia solar</h2>
-        <p class="section-subtitle">
-          A MN Solar nasceu da paixão por energia limpa e pela missão de levar
-          soluções acessíveis e eficientes para residências e empresas do Sul de
-          Minas Gerais. Com mais de 12 anos de experiência em aquecimento solar
-          e mais de 3 anos atuando com energia fotovoltaica, climatização e
-          eletricista, somos referência na região.
-        </p>
-
-        <!-- Feature list -->
-        <ul class="sobre__features" aria-label="Diferenciais da MN Solar">
-          <li class="sobre__feature-item">
-            <span class="sobre__feature-icon" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </span>
-            Equipe técnica qualificada e certificada
-          </li>
-          <li class="sobre__feature-item">
-            <span class="sobre__feature-icon" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </span>
-            Atendimento residencial e empresarial em toda a região
-          </li>
-          <li class="sobre__feature-item">
-            <span class="sobre__feature-icon" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </span>
-            Projetos personalizados para cada necessidade
-          </li>
-          <li class="sobre__feature-item">
-            <span class="sobre__feature-icon" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </span>
-            Suporte e manutenção pós-instalação garantidos
-          </li>
-        </ul>
-
-        <a href="#contato" class="btn btn-primary">Fale com um especialista</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
+    <!-- =========================================================
      STATS BAR — números de destaque
      ========================================================= -->
-<section class="stats-section" aria-label="Números da MN Solar">
-  <div class="container">
-    <div class="stats-bar" data-reveal>
+    <section class="stats-section" aria-label="Números da MN Solar">
+      <div class="container">
+        <div class="stats-bar" data-reveal>
+          <div class="stat-item">
+            <div class="stat-item__value">+12</div>
+            <div class="stat-item__label">Anos em aquecedor solar</div>
+          </div>
 
-      <div class="stat-item">
-        <div class="stat-item__value">+12</div>
-        <div class="stat-item__label">Anos em aquecedor solar</div>
+          <div class="stat-item">
+            <div class="stat-item__value">+3</div>
+            <div class="stat-item__label">Anos em energia fotovoltaica</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-item__value">Sul MG</div>
+            <div class="stat-item__label">Região atendida integralmente</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-item__value">2×1</div>
+            <div class="stat-item__label">Residencial e empresarial</div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="stat-item">
-        <div class="stat-item__value">+3</div>
-        <div class="stat-item__label">Anos em energia fotovoltaica</div>
-      </div>
-
-      <div class="stat-item">
-        <div class="stat-item__value">Sul MG</div>
-        <div class="stat-item__label">Região atendida integralmente</div>
-      </div>
-
-      <div class="stat-item">
-        <div class="stat-item__value">2×1</div>
-        <div class="stat-item__label">Residencial e empresarial</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
+    <!-- =========================================================
      SERVIÇOS (SERVICES) SECTION
      ========================================================= -->
-<section id="servicos" class="servicos section" data-section="servicos" aria-label="Nossos serviços">
-  <div class="container">
-
-    <!-- Section header -->
-    <div class="servicos__header" data-reveal>
-      <span class="section-label">O que oferecemos</span>
-      <h2 class="section-title">Soluções completas em energia</h2>
-      <p class="section-subtitle">
-        Da instalação à manutenção, a MN Solar cuida de tudo com qualidade
-        técnica e atendimento dedicado.
-      </p>
-    </div>
-
-    <!-- Services grid -->
-    <div class="servicos__grid">
-
-      <!-- Card 1: Energia Fotovoltaica -->
-      <article class="service-card" data-reveal>
-        <img
-          src="assets/images/servico-fotovoltaica.jpeg"
-          alt="Painéis de energia fotovoltaica instalados em telhado residencial"
-          class="service-card__image"
-          loading="lazy"
-          width="400"
-          height="300"
-        />
-        <div class="service-card__body">
-          <div class="service-card__icon" aria-hidden="true">
-            <!-- Solar panel icon -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-              <line x1="2" y1="10" x2="22" y2="10"/>
-              <line x1="12" y1="3" x2="12" y2="10"/>
-            </svg>
-          </div>
-          <h3 class="service-card__title">Energia Fotovoltaica</h3>
-          <p class="service-card__description">
-            Reduza até 95% da sua conta de energia com um sistema fotovoltaico
-            dimensionado para o seu consumo. Instalação completa com equipamentos
-            de alta qualidade e retorno do investimento em poucos anos.
+    <section
+      id="servicos"
+      class="servicos section"
+      data-section="servicos"
+      aria-label="Nossos serviços"
+    >
+      <div class="container">
+        <!-- Section header -->
+        <div class="servicos__header" data-reveal>
+          <span class="section-label">O que oferecemos</span>
+          <h2 class="section-title">Soluções completas em energia</h2>
+          <p class="section-subtitle">
+            Da instalação à manutenção, a MN Solar cuida de tudo com qualidade
+            técnica e atendimento dedicado.
           </p>
-          <a href="pages/como-funciona.html" class="service-card__link" aria-label="Saiba mais sobre Energia Fotovoltaica">
-            Saiba mais
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
         </div>
-      </article>
 
-      <!-- Card 2: Aquecedor Solar -->
-      <article class="service-card" data-reveal>
-        <img
-          src="assets/images/servico-aquecedor.jpeg"
-          alt="Sistema de aquecimento solar instalado em telhado residencial"
-          class="service-card__image"
-          loading="lazy"
-          width="400"
-          height="300"
-        />
-        <div class="service-card__body">
-          <div class="service-card__icon" aria-hidden="true">
-            <!-- Water drop + sun icon -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-              <line x1="12" y1="1" x2="12" y2="3"/>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-              <line x1="21" y1="12" x2="23" y2="12"/>
-            </svg>
-          </div>
-          <h3 class="service-card__title">Aquecedor Solar</h3>
-          <p class="service-card__description">
-            Água quente o ano todo com economia. Mais de 12 anos de expertise em
-            sistemas de aquecimento solar para residências, pousadas, hotéis e
-            condomínios em toda a região do Sul de Minas.
-          </p>
-          <a href="#contato" class="service-card__link" aria-label="Solicitar orçamento de Aquecedor Solar">
-            Solicitar orçamento
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
+        <!-- Services grid -->
+        <div class="servicos__grid">
+          <!-- Card 1: Energia Fotovoltaica -->
+          <article class="service-card" data-reveal>
+            <img
+              src="assets/images/servico-fotovoltaica.webp"
+              alt="Painéis de energia fotovoltaica instalados em telhado residencial"
+              class="service-card__image"
+              loading="lazy"
+              width="400"
+              height="300"
+            />
+            <div class="service-card__body">
+              <div class="service-card__icon" aria-hidden="true">
+                <!-- Solar panel icon -->
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                  <line x1="2" y1="10" x2="22" y2="10" />
+                  <line x1="12" y1="3" x2="12" y2="10" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Energia Fotovoltaica</h3>
+              <p class="service-card__description">
+                Reduza até 95% da sua conta de energia com um sistema
+                fotovoltaico dimensionado para o seu consumo. Instalação
+                completa com equipamentos de alta qualidade e retorno do
+                investimento em poucos anos.
+              </p>
+              <a
+                href="pages/como-funciona.html"
+                class="service-card__link"
+                aria-label="Saiba mais sobre Energia Fotovoltaica"
+              >
+                Saiba mais
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Aquecedor Solar -->
+          <article class="service-card" data-reveal>
+            <img
+              src="assets/images/servico-aquecedor.webp"
+              alt="Sistema de aquecimento solar instalado em telhado residencial"
+              class="service-card__image"
+              loading="lazy"
+              width="400"
+              height="300"
+            />
+            <div class="service-card__body">
+              <div class="service-card__icon" aria-hidden="true">
+                <!-- Water drop + sun icon -->
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Aquecedor Solar</h3>
+              <p class="service-card__description">
+                Água quente o ano todo com economia. Mais de 12 anos de
+                expertise em sistemas de aquecimento solar para residências,
+                pousadas, hotéis e condomínios em toda a região do Sul de Minas.
+              </p>
+              <a
+                href="#contato"
+                class="service-card__link"
+                aria-label="Solicitar orçamento de Aquecedor Solar"
+              >
+                Solicitar orçamento
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Climatização -->
+          <article class="service-card" data-reveal>
+            <img
+              src="assets/images/servico-climatizacao.webp"
+              alt="Técnico instalando sistema de climatização em edificação comercial"
+              class="service-card__image"
+              loading="lazy"
+              width="400"
+              height="300"
+            />
+            <div class="service-card__body">
+              <div class="service-card__icon" aria-hidden="true">
+                <!-- Wind icon -->
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"
+                  />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Climatização</h3>
+              <p class="service-card__description">
+                Instalação e manutenção de sistemas de ar-condicionado
+                residenciais e comerciais. Soluções de climatização eficientes
+                que, combinadas com energia solar, resultam em conforto com
+                custo praticamente zero.
+              </p>
+              <a
+                href="#contato"
+                class="service-card__link"
+                aria-label="Solicitar orçamento de Climatização"
+              >
+                Solicitar orçamento
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4: Eletricista -->
+          <article class="service-card" data-reveal>
+            <img
+              src="assets/images/servico-eletricista.webp"
+              alt="Eletricista profissional trabalhando em quadro de distribuição elétrica"
+              class="service-card__image"
+              loading="lazy"
+              width="400"
+              height="300"
+            />
+            <div class="service-card__body">
+              <div class="service-card__icon" aria-hidden="true">
+                <!-- Lightning bolt icon -->
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Eletricista</h3>
+              <p class="service-card__description">
+                Serviços elétricos residenciais e comerciais com segurança e
+                dentro das normas técnicas. Instalações, manutenção preventiva e
+                corretiva, adequações e laudos elétricos.
+              </p>
+              <a
+                href="#contato"
+                class="service-card__link"
+                aria-label="Solicitar orçamento de Eletricista"
+              >
+                Solicitar orçamento
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <!-- Card 3: Climatização -->
-      <article class="service-card" data-reveal>
-        <img
-          src="assets/images/servico-climatizacao.jpeg"
-          alt="Técnico instalando sistema de climatização em edificação comercial"
-          class="service-card__image"
-          loading="lazy"
-          width="400"
-          height="300"
-        />
-        <div class="service-card__body">
-          <div class="service-card__icon" aria-hidden="true">
-            <!-- Wind icon -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
-            </svg>
-          </div>
-          <h3 class="service-card__title">Climatização</h3>
-          <p class="service-card__description">
-            Instalação e manutenção de sistemas de ar-condicionado residenciais e
-            comerciais. Soluções de climatização eficientes que, combinadas com
-            energia solar, resultam em conforto com custo praticamente zero.
-          </p>
-          <a href="#contato" class="service-card__link" aria-label="Solicitar orçamento de Climatização">
-            Solicitar orçamento
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-      </article>
-
-      <!-- Card 4: Eletricista -->
-      <article class="service-card" data-reveal>
-        <img
-          src="assets/images/servico-eletricista.jpeg"
-          alt="Eletricista profissional trabalhando em quadro de distribuição elétrica"
-          class="service-card__image"
-          loading="lazy"
-          width="400"
-          height="300"
-        />
-        <div class="service-card__body">
-          <div class="service-card__icon" aria-hidden="true">
-            <!-- Lightning bolt icon -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-            </svg>
-          </div>
-          <h3 class="service-card__title">Eletricista</h3>
-          <p class="service-card__description">
-            Serviços elétricos residenciais e comerciais com segurança e dentro
-            das normas técnicas. Instalações, manutenção preventiva e corretiva,
-            adequações e laudos elétricos.
-          </p>
-          <a href="#contato" class="service-card__link" aria-label="Solicitar orçamento de Eletricista">
-            Solicitar orçamento
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
+    <!-- =========================================================
      CTA BANNER
      ========================================================= -->
-<section class="cta-banner" aria-label="Convite para orçamento gratuito">
-  <div class="container">
-    <div class="cta-banner__inner" data-reveal>
-      <h2 class="cta-banner__title">
-        Pronto para <span>economizar</span> na conta de luz?
-      </h2>
-      <p class="cta-banner__subtitle">
-        Entre em contato agora e receba um orçamento gratuito e sem compromisso.
-        Nossa equipe está pronta para visitar seu imóvel e apresentar a melhor
-        solução para o seu perfil de consumo.
-      </p>
-      <div class="cta-banner__actions">
-        <a href="#contato" class="btn btn-primary btn-lg">
-          Solicitar Orçamento Gratuito
-        </a>
-        <a href="https://wa.me/5535988982793" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          Falar pelo WhatsApp
-        </a>
+    <section class="cta-banner" aria-label="Convite para orçamento gratuito">
+      <div class="container">
+        <div class="cta-banner__inner" data-reveal>
+          <h2 class="cta-banner__title">
+            Pronto para <span>economizar</span> na conta de luz?
+          </h2>
+          <p class="cta-banner__subtitle">
+            Entre em contato agora e receba um orçamento gratuito e sem
+            compromisso. Nossa equipe está pronta para visitar seu imóvel e
+            apresentar a melhor solução para o seu perfil de consumo.
+          </p>
+          <div class="cta-banner__actions">
+            <a href="#contato" class="btn btn-primary btn-lg">
+              Solicitar Orçamento Gratuito
+            </a>
+            <a
+              href="https://wa.me/5535988982793"
+              class="btn btn-whatsapp btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              Falar pelo WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- =========================================================
+    <!-- =========================================================
      CONTATO (CONTACT) SECTION
      ========================================================= -->
-<section id="contato" class="contato section" data-section="contato" aria-label="Entre em contato com a MN Solar">
-  <div class="container">
+    <section
+      id="contato"
+      class="contato section"
+      data-section="contato"
+      aria-label="Entre em contato com a MN Solar"
+    >
+      <div class="container">
+        <div class="contato__grid">
+          <!-- Contact form -->
+          <div data-reveal>
+            <div class="contato__form-wrapper">
+              <h2 class="contato__form-title">Solicite seu orçamento</h2>
 
-    <div class="contato__grid">
-
-      <!-- Contact form -->
-      <div data-reveal>
-        <div class="contato__form-wrapper">
-          <h2 class="contato__form-title">Solicite seu orçamento</h2>
-
-          <!-- Success message (hidden by default) -->
-          <div id="form-success" class="form-success" role="alert">
-            ✓ Mensagem enviada com sucesso! Retornaremos em breve.
-          </div>
-
-          <form id="contactForm" class="contato__form" novalidate autocomplete="on">
-
-            <!-- Name + Email row -->
-            <div class="contato__form-row">
-              <div class="form-group">
-                <label class="form-label" for="field-name">
-                  Nome completo <span class="required" aria-label="campo obrigatório">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="field-name"
-                  name="nome"
-                  class="form-input"
-                  placeholder="Seu nome"
-                  autocomplete="name"
-                  maxlength="100"
-                  aria-required="true"
-                  aria-describedby="field-name-error"
-                />
-                <span id="field-name-error" class="form-error-message" role="alert"></span>
+              <!-- Success message (hidden by default) -->
+              <div id="form-success" class="form-success" role="alert">
+                ✓ Mensagem enviada com sucesso! Retornaremos em breve.
               </div>
 
-              <div class="form-group">
-                <label class="form-label" for="field-email">
-                  E-mail <span class="required" aria-label="campo obrigatório">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="field-email"
-                  name="email"
-                  class="form-input"
-                  placeholder="seu@email.com"
-                  autocomplete="email"
-                  maxlength="150"
-                  aria-required="true"
-                  aria-describedby="field-email-error"
-                />
-                <span id="field-email-error" class="form-error-message" role="alert"></span>
-              </div>
-            </div>
+              <form
+                id="contactForm"
+                class="contato__form"
+                novalidate
+                autocomplete="on"
+              >
+                <!-- Name + Email row -->
+                <div class="contato__form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="field-name">
+                      Nome completo
+                      <span class="required" aria-label="campo obrigatório"
+                        >*</span
+                      >
+                    </label>
+                    <input
+                      type="text"
+                      id="field-name"
+                      name="nome"
+                      class="form-input"
+                      placeholder="Seu nome"
+                      autocomplete="name"
+                      maxlength="100"
+                      aria-required="true"
+                      aria-describedby="field-name-error"
+                    />
+                    <span
+                      id="field-name-error"
+                      class="form-error-message"
+                      role="alert"
+                    ></span>
+                  </div>
 
-            <!-- Phone + Service row -->
-            <div class="contato__form-row">
-              <div class="form-group">
-                <label class="form-label" for="field-phone">
-                  Telefone / WhatsApp <span class="required" aria-label="campo obrigatório">*</span>
-                </label>
-                <input
-                  type="tel"
-                  id="field-phone"
-                  name="telefone"
-                  class="form-input"
-                  placeholder="(35) 99999-9999"
-                  autocomplete="tel"
-                  maxlength="20"
-                  aria-required="true"
-                  aria-describedby="field-phone-error"
-                />
-                <span id="field-phone-error" class="form-error-message" role="alert"></span>
-              </div>
+                  <div class="form-group">
+                    <label class="form-label" for="field-email">
+                      E-mail
+                      <span class="required" aria-label="campo obrigatório"
+                        >*</span
+                      >
+                    </label>
+                    <input
+                      type="email"
+                      id="field-email"
+                      name="email"
+                      class="form-input"
+                      placeholder="seu@email.com"
+                      autocomplete="email"
+                      maxlength="150"
+                      aria-required="true"
+                      aria-describedby="field-email-error"
+                    />
+                    <span
+                      id="field-email-error"
+                      class="form-error-message"
+                      role="alert"
+                    ></span>
+                  </div>
+                </div>
 
-              <div class="form-group">
-                <label class="form-label" for="field-service">
-                  Serviço de interesse <span class="required" aria-label="campo obrigatório">*</span>
-                </label>
-                <select
-                  id="field-service"
-                  name="servico"
-                  class="form-input form-select"
-                  aria-required="true"
-                  aria-describedby="field-service-error"
+                <!-- Phone + Service row -->
+                <div class="contato__form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="field-phone">
+                      Telefone / WhatsApp
+                      <span class="required" aria-label="campo obrigatório"
+                        >*</span
+                      >
+                    </label>
+                    <input
+                      type="tel"
+                      id="field-phone"
+                      name="telefone"
+                      class="form-input"
+                      placeholder="(35) 99999-9999"
+                      autocomplete="tel"
+                      maxlength="20"
+                      aria-required="true"
+                      aria-describedby="field-phone-error"
+                    />
+                    <span
+                      id="field-phone-error"
+                      class="form-error-message"
+                      role="alert"
+                    ></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="field-service">
+                      Serviço de interesse
+                      <span class="required" aria-label="campo obrigatório"
+                        >*</span
+                      >
+                    </label>
+                    <select
+                      id="field-service"
+                      name="servico"
+                      class="form-input form-select"
+                      aria-required="true"
+                      aria-describedby="field-service-error"
+                    >
+                      <option value="">Selecione...</option>
+                      <option value="fotovoltaica">Energia Fotovoltaica</option>
+                      <option value="aquecedor">Aquecedor Solar</option>
+                      <option value="climatizacao">Climatização</option>
+                      <option value="eletricista">Eletricista</option>
+                      <option value="multiplos">Mais de um serviço</option>
+                    </select>
+                    <span
+                      id="field-service-error"
+                      class="form-error-message"
+                      role="alert"
+                    ></span>
+                  </div>
+                </div>
+
+                <!-- Message -->
+                <div class="form-group">
+                  <label class="form-label" for="field-message">
+                    Mensagem
+                    <span class="required" aria-label="campo obrigatório"
+                      >*</span
+                    >
+                  </label>
+                  <textarea
+                    id="field-message"
+                    name="mensagem"
+                    class="form-textarea"
+                    placeholder="Descreva sua necessidade: tipo de imóvel, consumo médio de energia, localização..."
+                    maxlength="1000"
+                    aria-required="true"
+                    aria-describedby="field-message-error"
+                  ></textarea>
+                  <span
+                    id="field-message-error"
+                    class="form-error-message"
+                    role="alert"
+                  ></span>
+                </div>
+
+                <!-- Submit -->
+                <button
+                  id="form-submit"
+                  type="submit"
+                  class="btn btn-primary btn-lg"
                 >
-                  <option value="">Selecione...</option>
-                  <option value="fotovoltaica">Energia Fotovoltaica</option>
-                  <option value="aquecedor">Aquecedor Solar</option>
-                  <option value="climatizacao">Climatização</option>
-                  <option value="eletricista">Eletricista</option>
-                  <option value="multiplos">Mais de um serviço</option>
-                </select>
-                <span id="field-service-error" class="form-error-message" role="alert"></span>
+                  Enviar Mensagem
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Contact info sidebar -->
+          <div class="contato__info" data-reveal>
+            <div>
+              <h2 class="contato__info-heading">
+                Fale diretamente com a gente
+              </h2>
+              <p class="contato__info-intro">
+                Prefere falar agora? Entre em contato pelo WhatsApp ou telefone.
+                Atendemos toda a região do Sul de Minas Gerais.
+              </p>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="contact-item">
+              <div class="contact-item__icon-wrap" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <span class="contact-item__label">WhatsApp</span>
+                <a
+                  href="https://wa.me/5535988982793"
+                  class="contact-item__value"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  (35) 98898-2793
+                </a>
               </div>
             </div>
 
-            <!-- Message -->
-            <div class="form-group">
-              <label class="form-label" for="field-message">
-                Mensagem <span class="required" aria-label="campo obrigatório">*</span>
-              </label>
-              <textarea
-                id="field-message"
-                name="mensagem"
-                class="form-textarea"
-                placeholder="Descreva sua necessidade: tipo de imóvel, consumo médio de energia, localização..."
-                maxlength="1000"
-                aria-required="true"
-                aria-describedby="field-message-error"
-              ></textarea>
-              <span id="field-message-error" class="form-error-message" role="alert"></span>
+            <!-- Telefone -->
+            <div class="contact-item">
+              <div class="contact-item__icon-wrap" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.48 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <span class="contact-item__label">Telefone</span>
+                <a href="tel:+5535998618693" class="contact-item__value">
+                  (35) 99861-8693
+                </a>
+              </div>
             </div>
 
-            <!-- Submit -->
-            <button id="form-submit" type="submit" class="btn btn-primary btn-lg">
-              Enviar Mensagem
-            </button>
+            <!-- Instagram -->
+            <div class="contact-item">
+              <div class="contact-item__icon-wrap" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </div>
+              <div>
+                <span class="contact-item__label">Instagram</span>
+                <a
+                  href="https://www.instagram.com/altemir_sebastiao_alberto/"
+                  class="contact-item__value"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  @altemir_sebastiao_alberto
+                </a>
+              </div>
+            </div>
 
-          </form>
+            <!-- Endereço -->
+            <div class="contact-item">
+              <div class="contact-item__icon-wrap" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <span class="contact-item__label">Endereço</span>
+                <span class="contact-item__value">
+                  Rua Palmeiras, 135, Primavera<br />Serrania / MG
+                </span>
+              </div>
+            </div>
+
+            <!-- Map placeholder -->
+            <div
+              class="contato__map-placeholder"
+              aria-label="Localização MN Solar — Serrania/MG"
+            >
+              <div>
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  style="margin: 0 auto 8px"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <p
+                  style="
+                    font-size: 0.875rem;
+                    color: #2ea048;
+                    font-weight: 600;
+                    margin: 0;
+                  "
+                >
+                  Serrania / MG
+                </p>
+                <p style="font-size: 0.75rem; color: #5a6b60; margin: 4px 0 0">
+                  Atendemos toda a região do Sul de Minas
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Contact info sidebar -->
-      <div class="contato__info" data-reveal>
-        <div>
-          <h2 class="contato__info-heading">Fale diretamente com a gente</h2>
-          <p class="contato__info-intro">
-            Prefere falar agora? Entre em contato pelo WhatsApp ou telefone.
-            Atendemos toda a região do Sul de Minas Gerais.
-          </p>
-        </div>
-
-        <!-- WhatsApp -->
-        <div class="contact-item">
-          <div class="contact-item__icon-wrap" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-          </div>
-          <div>
-            <span class="contact-item__label">WhatsApp</span>
-            <a href="https://wa.me/5535988982793" class="contact-item__value" target="_blank" rel="noopener noreferrer">
-              (35) 98898-2793
-            </a>
-          </div>
-        </div>
-
-        <!-- Telefone -->
-        <div class="contact-item">
-          <div class="contact-item__icon-wrap" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.48 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-          </div>
-          <div>
-            <span class="contact-item__label">Telefone</span>
-            <a href="tel:+5535998618693" class="contact-item__value">
-              (35) 99861-8693
-            </a>
-          </div>
-        </div>
-
-        <!-- Instagram -->
-        <div class="contact-item">
-          <div class="contact-item__icon-wrap" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-            </svg>
-          </div>
-          <div>
-            <span class="contact-item__label">Instagram</span>
-            <a href="https://www.instagram.com/altemir_sebastiao_alberto/" class="contact-item__value" target="_blank" rel="noopener noreferrer">
-              @altemir_sebastiao_alberto
-            </a>
-          </div>
-        </div>
-
-        <!-- Endereço -->
-        <div class="contact-item">
-          <div class="contact-item__icon-wrap" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-          </div>
-          <div>
-            <span class="contact-item__label">Endereço</span>
-            <span class="contact-item__value">
-              Rua Palmeiras, 135, Primavera<br>Serrania / MG
-            </span>
-          </div>
-        </div>
-
-        <!-- Map placeholder -->
-        <div class="contato__map-placeholder" aria-label="Localização MN Solar — Serrania/MG">
-          <div>
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin:0 auto 8px;">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            <p style="font-size: 0.875rem; color: #2ea048; font-weight: 600; margin: 0;">Serrania / MG</p>
-            <p style="font-size: 0.75rem; color: #5a6b60; margin: 4px 0 0;">Atendemos toda a região do Sul de Minas</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- =========================================================
+    <!-- =========================================================
      FOOTER
      ========================================================= -->
-<footer class="footer" role="contentinfo">
-  <div class="container">
-    <div class="footer__grid">
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer__grid">
+          <!-- Brand column -->
+          <div>
+            <a
+              href="#inicio"
+              class="footer__brand-logo"
+              aria-label="MN Solar — Voltar ao início"
+            >
+              <img
+                src="assets/images/logo.png"
+                class="footer__brand-img"
+                alt="MN Solar"
+              />
+              <span class="footer__brand-name">MN <span>Solar</span></span>
+            </a>
+            <p class="footer__description">
+              Especialistas em Energia Fotovoltaica, Aquecedor Solar,
+              Climatização e Eletricista no Sul de Minas Gerais. Qualidade e
+              confiança em cada instalação.
+            </p>
+            <div class="footer__social" aria-label="Redes sociais da MN Solar">
+              <!-- Instagram -->
+              <a
+                href="https://www.instagram.com/altemir_sebastiao_alberto/"
+                class="footer__social-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram da MN Solar"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <!-- WhatsApp -->
+              <a
+                href="https://wa.me/5535988982793"
+                class="footer__social-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp da MN Solar"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
 
-      <!-- Brand column -->
-      <div>
-        <a href="#inicio" class="footer__brand-logo" aria-label="MN Solar — Voltar ao início">
-          <svg width="32" height="32" viewBox="0 0 38 38" fill="none" aria-hidden="true">
-            <circle cx="19" cy="19" r="7" fill="#3DBE5A"/>
-            <line x1="19" y1="5" x2="19" y2="9" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="19" y1="29" x2="19" y2="33" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="5" y1="19" x2="9" y2="19" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="29" y1="19" x2="33" y2="19" stroke="#3DBE5A" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-          <span class="footer__brand-name">MN <span>Solar</span></span>
-        </a>
-        <p class="footer__description">
-          Especialistas em Energia Fotovoltaica, Aquecedor Solar, Climatização
-          e Eletricista no Sul de Minas Gerais. Qualidade e confiança em cada
-          instalação.
-        </p>
-        <div class="footer__social" aria-label="Redes sociais da MN Solar">
-          <!-- Instagram -->
-          <a href="https://www.instagram.com/altemir_sebastiao_alberto/" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram da MN Solar">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-            </svg>
-          </a>
-          <!-- WhatsApp -->
-          <a href="https://wa.me/5535988982793" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da MN Solar">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-          </a>
+          <!-- Nav links column -->
+          <div>
+            <h3 class="footer__heading">Navegação</h3>
+            <ul class="footer__links">
+              <li><a href="#inicio" class="footer__link">Início</a></li>
+              <li><a href="#sobre" class="footer__link">Sobre</a></li>
+              <li><a href="#servicos" class="footer__link">Serviços</a></li>
+              <li>
+                <a href="pages/como-funciona.html" class="footer__link"
+                  >Como Funciona</a
+                >
+              </li>
+              <li>
+                <a href="pages/simulador.html" class="footer__link"
+                  >Simulador</a
+                >
+              </li>
+              <li><a href="#contato" class="footer__link">Contato</a></li>
+            </ul>
+          </div>
+
+          <!-- Services column -->
+          <div>
+            <h3 class="footer__heading">Serviços</h3>
+            <ul class="footer__links">
+              <li>
+                <a href="#servicos" class="footer__link"
+                  >Energia Fotovoltaica</a
+                >
+              </li>
+              <li>
+                <a href="#servicos" class="footer__link">Aquecedor Solar</a>
+              </li>
+              <li><a href="#servicos" class="footer__link">Climatização</a></li>
+              <li><a href="#servicos" class="footer__link">Eletricista</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact column -->
+          <div>
+            <h3 class="footer__heading">Contato</h3>
+            <div>
+              <div class="footer__contact-item">
+                <svg
+                  class="footer__contact-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                <a
+                  href="https://wa.me/5535988982793"
+                  style="color: rgba(255, 255, 255, 0.6); text-decoration: none"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >(35) 98898-2793</a
+                >
+              </div>
+              <div class="footer__contact-item">
+                <svg
+                  class="footer__contact-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.48 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+                <a
+                  href="tel:+5535998618693"
+                  style="color: rgba(255, 255, 255, 0.6); text-decoration: none"
+                  >(35) 99861-8693</a
+                >
+              </div>
+              <div class="footer__contact-item">
+                <svg
+                  class="footer__contact-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Rua Palmeiras, 135, Primavera — Serrania/MG</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="footer__bottom">
+          <p class="footer__copyright">
+            &copy; 2024 MN Solar. Todos os direitos reservados.
+          </p>
+          <p class="footer__copyright">
+            Desenvolvido com foco em qualidade e resultado.
+          </p>
         </div>
       </div>
+    </footer>
 
-      <!-- Nav links column -->
-      <div>
-        <h3 class="footer__heading">Navegação</h3>
-        <ul class="footer__links">
-          <li><a href="#inicio"   class="footer__link">Início</a></li>
-          <li><a href="#sobre"    class="footer__link">Sobre</a></li>
-          <li><a href="#servicos" class="footer__link">Serviços</a></li>
-          <li><a href="pages/como-funciona.html" class="footer__link">Como Funciona</a></li>
-          <li><a href="#contato"  class="footer__link">Contato</a></li>
-        </ul>
-      </div>
+    <!-- WhatsApp floating button -->
+    <a
+      href="https://wa.me/5535988982793"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Fale com a MN Solar pelo WhatsApp"
+    >
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+    </a>
 
-      <!-- Services column -->
-      <div>
-        <h3 class="footer__heading">Serviços</h3>
-        <ul class="footer__links">
-          <li><a href="#servicos" class="footer__link">Energia Fotovoltaica</a></li>
-          <li><a href="#servicos" class="footer__link">Aquecedor Solar</a></li>
-          <li><a href="#servicos" class="footer__link">Climatização</a></li>
-          <li><a href="#servicos" class="footer__link">Eletricista</a></li>
-        </ul>
-      </div>
+    <!-- Scroll-reveal global styles (injected inline to avoid FOUC) -->
+    <style>
+      .reveal-ready {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal-ready.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .navbar__nav-link.active {
+        color: var(--color-primary);
+        font-weight: var(--font-weight-semibold);
+      }
+    </style>
 
-      <!-- Contact column -->
-      <div>
-        <h3 class="footer__heading">Contato</h3>
-        <div>
-          <div class="footer__contact-item">
-            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-            <a href="https://wa.me/5535988982793" style="color: rgba(255,255,255,0.6); text-decoration:none;" target="_blank" rel="noopener noreferrer">(35) 98898-2793</a>
-          </div>
-          <div class="footer__contact-item">
-            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.48 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            <a href="tel:+5535998618693" style="color: rgba(255,255,255,0.6); text-decoration:none;">(35) 99861-8693</a>
-          </div>
-          <div class="footer__contact-item">
-            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            <span>Rua Palmeiras, 135, Primavera — Serrania/MG</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Bottom bar -->
-    <div class="footer__bottom">
-      <p class="footer__copyright">
-        &copy; 2024 MN Solar. Todos os direitos reservados.
-      </p>
-      <p class="footer__copyright">
-        Desenvolvido com foco em qualidade e resultado.
-      </p>
-    </div>
-
-  </div>
-</footer>
-
-<!-- WhatsApp floating button -->
-<a
-  href="https://wa.me/5535988982793"
-  class="whatsapp-float"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Fale com a MN Solar pelo WhatsApp"
->
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
-</a>
-
-<!-- Scroll-reveal global styles (injected inline to avoid FOUC) -->
-<style>
-  .reveal-ready { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .reveal-ready.revealed { opacity: 1; transform: translateY(0); }
-  .navbar__nav-link.active { color: var(--color-primary); font-weight: var(--font-weight-semibold); }
-</style>
-
-<script src="js/main.js" defer></script>
-</body>
+    <script src="js/main.js" defer></script>
+  </body>
 </html>

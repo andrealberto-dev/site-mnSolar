@@ -42,9 +42,10 @@
   flex-shrink: 0;
 }
 
-.navbar__logo-icon {
-  width: 38px;
-  height: 38px;
+.navbar__logo-img {
+  height: 52px;
+  width: auto;
+  display: block;
 }
 
 .navbar__logo-text {
@@ -103,7 +104,9 @@
   width: 100%;
   background-color: var(--color-secondary);
   border-radius: var(--radius-full);
-  transition: transform var(--transition-base), opacity var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
 }
 
 .navbar__hamburger.active span:nth-child(1) {
@@ -135,13 +138,20 @@
   padding: var(--space-3) var(--container-padding);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-muted);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
   border-radius: var(--radius-md);
 }
 
 .navbar__mobile-link:hover {
   color: var(--color-primary);
   background-color: rgba(61, 190, 90, 0.06);
+}
+
+/* Hide WhatsApp CTA button on mobile — only show on desktop */
+.navbar__actions .btn-whatsapp {
+  display: none;
 }
 
 @media (min-width: 900px) {
@@ -155,6 +165,10 @@
 
   .navbar__mobile-menu {
     display: none !important;
+  }
+
+  .navbar__actions .btn-whatsapp {
+    display: inline-flex;
   }
 }
 
@@ -230,9 +244,9 @@
 }
 
 .btn-whatsapp {
-  background-color: #25D366;
+  background-color: #25d366;
   color: #ffffff;
-  border-color: #25D366;
+  border-color: #25d366;
 }
 
 .btn-whatsapp:hover {
@@ -261,7 +275,9 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
   display: flex;
   flex-direction: column;
 }
@@ -280,7 +296,11 @@
 .service-card__image-placeholder {
   width: 100%;
   aspect-ratio: 4/3;
-  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light) 0%,
+    var(--color-primary) 100%
+  );
   display: flex;
   align-items: center;
   justify-content: center;
@@ -407,7 +427,9 @@
   background-color: var(--color-surface);
   color: var(--color-text);
   font-size: var(--font-size-base);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
   outline: none;
 }
 
@@ -489,6 +511,12 @@
   text-decoration: none;
 }
 
+.footer__brand-img {
+  height: 52px;
+  width: auto;
+  display: block;
+}
+
 .footer__brand-name {
   font-family: var(--font-display);
   font-size: var(--font-size-xl);
@@ -521,7 +549,9 @@
   align-items: center;
   justify-content: center;
   color: rgba(255, 255, 255, 0.75);
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .footer__social-link:hover {
@@ -595,6 +625,63 @@
 }
 
 /* ==========================================================================
+   CTA BANNER
+   ========================================================================== */
+
+.cta-banner {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #2d2d2d 100%);
+  padding-block: var(--space-16);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+.cta-banner__inner {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-banner__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: var(--font-weight-bold);
+  color: #ffffff;
+  margin-bottom: var(--space-4);
+  line-height: var(--line-height-tight);
+}
+
+.cta-banner__title span {
+  color: var(--color-primary);
+}
+
+.cta-banner__subtitle {
+  font-size: var(--font-size-lg);
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: var(--space-8);
+  max-width: 52ch;
+  margin-inline: auto;
+  line-height: var(--line-height-relaxed);
+}
+
+.cta-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================================================
    WHATSAPP FLOATING BUTTON
    ========================================================================== */
 
@@ -605,13 +692,15 @@
   z-index: var(--z-overlay);
   width: 56px;
   height: 56px;
-  background-color: #25D366;
+  background-color: #25d366;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
   text-decoration: none;
   color: #ffffff;
 }
@@ -623,15 +712,21 @@
 
 /* Pulsing ring animation */
 .whatsapp-float::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--radius-full);
-  border: 3px solid #25D366;
+  border: 3px solid #25d366;
   animation: waPulse 2s ease-out infinite;
 }
 
 @keyframes waPulse {
-  0%   { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(1.6); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
 }

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<!--
+  simulador.html — Simulador de Orçamento Solar da MN Solar
+  Permite ao usuário estimar o tamanho do sistema fotovoltaico ideal, número
+  de painéis, economia mensal e período de payback com base no tipo de imóvel,
+  tipo de telhado e valor da conta de energia elétrica.
+  Idioma: Português (Brasil)
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <meta name="description" content="Simule o tamanho do seu sistema solar fotovoltaico e descubra quanto pode economizar por mês. Calculadora gratuita da MN Solar — Sul de Minas Gerais." />
+  <meta name="keywords" content="simulador solar, calculadora energia solar, orçamento solar, fotovoltaica, MN Solar, Sul de Minas" />
+  <meta name="author" content="MN Solar" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Simulador de Orçamento Solar — MN Solar" />
+  <meta property="og:description" content="Descubra em minutos o tamanho ideal do seu sistema solar, quantos painéis você precisa e quanto pode economizar." />
+  <meta property="og:type" content="website" />
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' data:;
+    connect-src 'self';
+  " />
+
+  <title>Simulador Solar — MN Solar</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets (order: variables → global → components → page) -->
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/simulador.css" />
+</head>
+<body>
+
+<!-- =========================================================
+     NAVBAR — sticky, fixed to top
+     ========================================================= -->
+<header class="navbar" role="banner">
+  <div class="container">
+    <div class="navbar__inner">
+
+      <!-- Logo -->
+      <a href="../index.html" class="navbar__logo" aria-label="MN Solar — Página inicial">
+        <img src="../assets/images/logo-dark.png" class="navbar__logo-img" alt="MN Solar" />
+        <span class="navbar__logo-text">MN <span>Solar</span></span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav class="navbar__nav" role="navigation" aria-label="Menu principal">
+        <a href="../index.html#inicio"   class="navbar__nav-link">Início</a>
+        <a href="../index.html#sobre"    class="navbar__nav-link">Sobre</a>
+        <a href="../index.html#servicos" class="navbar__nav-link">Serviços</a>
+        <a href="como-funciona.html"     class="navbar__nav-link">Como Funciona</a>
+        <a href="simulador.html"         class="navbar__nav-link active" aria-current="page">Simulador</a>
+        <a href="../index.html#contato"  class="navbar__nav-link">Contato</a>
+      </nav>
+
+      <!-- CTA + hamburger -->
+      <div class="navbar__actions">
+        <a href="https://wa.me/5535988982793" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp
+        </a>
+
+        <button class="navbar__hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <nav id="mobileMenu" class="navbar__mobile-menu" aria-label="Menu mobile">
+      <a href="../index.html#inicio"   class="navbar__mobile-link">Início</a>
+      <a href="../index.html#sobre"    class="navbar__mobile-link">Sobre</a>
+      <a href="../index.html#servicos" class="navbar__mobile-link">Serviços</a>
+      <a href="como-funciona.html"     class="navbar__mobile-link">Como Funciona</a>
+      <a href="simulador.html"         class="navbar__mobile-link active">Simulador</a>
+      <a href="../index.html#contato"  class="navbar__mobile-link">Contato</a>
+      <a href="https://wa.me/5535988982793" class="navbar__mobile-link navbar__mobile-wa btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+        WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- =========================================================
+     PAGE HERO — header section with title and description
+     ========================================================= -->
+<section class="sim-hero" aria-label="Simulador de orçamento solar MN Solar">
+  <div class="container">
+    <div class="sim-hero__content">
+      <span class="section-label">Ferramenta gratuita</span>
+      <h1 class="sim-hero__title">
+        Simulador de<br>
+        <span class="sim-hero__title-highlight">Orçamento Solar</span>
+      </h1>
+      <p class="sim-hero__subtitle">
+        Descubra em minutos o tamanho ideal do seu sistema fotovoltaico,
+        quantos painéis você precisa e quanto pode economizar por mês —
+        sem compromisso.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SIMULATOR SECTION — multi-step form + results
+     ========================================================= -->
+<section class="sim-section" aria-label="Simulador solar interativo">
+  <div class="container">
+    <div class="sim-wrapper">
+
+      <!-- ===================================================
+           FORM AREA — shown while filling out steps
+           =================================================== -->
+      <div id="simFormArea" class="sim-form-area">
+
+        <!-- Progress Bar -->
+        <div
+          class="sim-progress"
+          role="progressbar"
+          aria-valuemin="1"
+          aria-valuemax="3"
+          aria-valuenow="1"
+          aria-label="Progresso do simulador: passo 1 de 3"
+        >
+          <div class="sim-progress__bar">
+            <div class="sim-progress__fill" id="progressFill"></div>
+          </div>
+          <div class="sim-progress__steps" aria-hidden="true">
+            <div class="sim-progress__step active" data-step="1">
+              <div class="sim-progress__step-dot">1</div>
+              <span class="sim-progress__step-label">Tipo de Imóvel</span>
+            </div>
+            <div class="sim-progress__step" data-step="2">
+              <div class="sim-progress__step-dot">2</div>
+              <span class="sim-progress__step-label">Tipo de Telhado</span>
+            </div>
+            <div class="sim-progress__step" data-step="3">
+              <div class="sim-progress__step-dot">3</div>
+              <span class="sim-progress__step-label">Conta de Luz</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- -----------------------------------------------
+             STEP 1 — Property type
+             ----------------------------------------------- -->
+        <div class="sim-step" id="step1">
+          <h2 class="sim-step__title">Qual é o tipo do seu imóvel?</h2>
+          <p class="sim-step__desc">Selecione a opção que melhor descreve sua propriedade.</p>
+
+          <div class="sim-options" role="group" aria-label="Tipo de imóvel">
+
+            <label class="sim-option-card" for="prop-residencial">
+              <input type="radio" id="prop-residencial" name="propertyType" value="residencial" />
+              <div class="sim-option-card__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+              </div>
+              <span class="sim-option-card__label">Residencial</span>
+              <span class="sim-option-card__check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </label>
+
+            <label class="sim-option-card" for="prop-comercial">
+              <input type="radio" id="prop-comercial" name="propertyType" value="comercial" />
+              <div class="sim-option-card__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <line x1="9" y1="3" x2="9" y2="21"/>
+                  <line x1="15" y1="3" x2="15" y2="21"/>
+                  <line x1="3" y1="9" x2="21" y2="9"/>
+                  <line x1="3" y1="15" x2="21" y2="15"/>
+                </svg>
+              </div>
+              <span class="sim-option-card__label">Comercial</span>
+              <span class="sim-option-card__check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </label>
+
+            <label class="sim-option-card" for="prop-rural">
+              <input type="radio" id="prop-rural" name="propertyType" value="rural" />
+              <div class="sim-option-card__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/>
+                  <path d="M19 21V11l-6-4"/>
+                  <line x1="9" y1="9" x2="9" y2="9.01"/>
+                  <line x1="9" y1="12" x2="9" y2="12.01"/>
+                  <line x1="9" y1="15" x2="9" y2="15.01"/>
+                  <line x1="9" y1="18" x2="9" y2="18.01"/>
+                </svg>
+              </div>
+              <span class="sim-option-card__label">Rural</span>
+              <span class="sim-option-card__check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </label>
+
+          </div>
+
+          <div class="sim-step__actions">
+            <button class="btn btn-primary btn-lg" id="step1Next" disabled aria-label="Avançar para o passo 2">
+              Próximo passo
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- -----------------------------------------------
+             STEP 2 — Roof type
+             ----------------------------------------------- -->
+        <div class="sim-step sim-step--hidden" id="step2">
+          <h2 class="sim-step__title">Qual é o tipo do seu telhado?</h2>
+          <p class="sim-step__desc">O tipo de telhado define o método de fixação dos painéis.</p>
+
+          <div class="sim-options sim-options--4col" role="group" aria-label="Tipo de telhado">
+
+            <label class="sim-option-card" for="roof-ceramica">
+              <input type="radio" id="roof-ceramica" name="roofType" value="ceramica" />
+              <div class="sim-option-card__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 9 12 2 21 9"/>
+                  <path d="M5 9v11h14V9"/>
+                </svg>
+              </div>
+              <span class="sim-option-card__label">Cerâmica</span>
+              <span class="sim-option-card__sublabel">telha colonial</span>
+              <span class="sim-option-card__check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </label>
+
+            <label class="sim-option-card" for="roof-metalica">
+              <input type="radio" id="roof-metalica" name="roofType" value="metalica" />
+              <div class="sim-option-card__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 9 12 2 21 9"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <line x1="5" y1="15.5" x2="19" y2="15.5"/>
+                  <line x1="5" y1="9" x2="5" y2="20"/>
+                  <line x1="19" y1="9" x2="19" y2="20"/>
+                  <line x1="5" y1="20" x2="19" y2="20"/>
+                </svg>
+              </div>
+              <span class="sim-option-card__label">Metálica</span>
+              <span class="sim-option-card__sublabel">telha metálica</span>
+              <span class="sim-option-card__check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </label>
+
+            <label class="sim-option-card" for="roof-fibrocimento">
+              <input type="radio" id="roof-fibrocimento" name="roofType" value="fibrocimento" />
+              <div class="sim-option-card__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 9 12 2 21 9"/>
+                  <rect x="5" y="9" width="14" height="11"/>
+                  <path d="M5 12 Q7 11 9 12 Q11 13 13 12 Q15 11 17 12 Q19 13 19 12"/>
+                  <path d="M5 15 Q7 14 9 15 Q11 16 13 15 Q15 14 17 15 Q19 16 19 15"/>
+                </svg>
+              </div>
+              <span class="sim-option-card__label">Fibrocimento</span>
+              <span class="sim-option-card__sublabel">telha ondulada</span>
+              <span class="sim-option-card__check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </label>
+
+            <label class="sim-option-card" for="roof-laje">
+              <input type="radio" id="roof-laje" name="roofType" value="laje" />
+              <div class="sim-option-card__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="10" width="18" height="4" rx="1"/>
+                  <line x1="7" y1="14" x2="7" y2="20"/>
+                  <line x1="17" y1="14" x2="17" y2="20"/>
+                  <line x1="5" y1="20" x2="19" y2="20"/>
+                  <line x1="7" y1="10" x2="7" y2="5"/>
+                  <line x1="17" y1="10" x2="17" y2="5"/>
+                </svg>
+              </div>
+              <span class="sim-option-card__label">Laje</span>
+              <span class="sim-option-card__sublabel">telhado plano</span>
+              <span class="sim-option-card__check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </label>
+
+          </div>
+
+          <div class="sim-step__actions">
+            <button class="btn btn-outline" id="step2Back" aria-label="Voltar para o passo 1">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Voltar
+            </button>
+            <button class="btn btn-primary btn-lg" id="step2Next" disabled aria-label="Avançar para o passo 3">
+              Próximo passo
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- -----------------------------------------------
+             STEP 3 — Monthly electricity bill
+             ----------------------------------------------- -->
+        <div class="sim-step sim-step--hidden" id="step3">
+          <h2 class="sim-step__title">Qual o valor médio da sua conta de luz?</h2>
+          <p class="sim-step__desc">Informe o valor mensal em reais para calcular sua estimativa.</p>
+
+          <div class="sim-bill">
+
+            <!-- Live value display -->
+            <div class="sim-bill__display" aria-live="polite" aria-atomic="true">
+              <span class="sim-bill__currency">R$</span>
+              <span class="sim-bill__value" id="billDisplay">350</span>
+              <span class="sim-bill__period">/mês</span>
+            </div>
+
+            <!-- Range slider: R$100 to R$2000 -->
+            <div class="sim-bill__slider-wrap">
+              <input
+                type="range"
+                id="billSlider"
+                class="sim-bill__slider"
+                min="100"
+                max="2000"
+                step="10"
+                value="350"
+                aria-label="Valor da conta de luz por mês"
+                aria-valuemin="100"
+                aria-valuemax="2000"
+                aria-valuenow="350"
+              />
+              <div class="sim-bill__slider-labels" aria-hidden="true">
+                <span>R$ 100</span>
+                <span>R$ 2.000</span>
+              </div>
+            </div>
+
+            <!-- Manual number input (allows up to R$20.000 per security spec) -->
+            <div class="sim-bill__manual">
+              <label for="billInput" class="form-label">Ou informe o valor exato:</label>
+              <div class="sim-bill__input-wrap">
+                <span class="sim-bill__input-prefix" aria-hidden="true">R$</span>
+                <input
+                  type="number"
+                  id="billInput"
+                  class="form-input sim-bill__input"
+                  min="100"
+                  max="20000"
+                  step="1"
+                  value="350"
+                  placeholder="Ex: 350"
+                  aria-label="Valor da conta de luz em reais"
+                  aria-describedby="billInputHelp"
+                />
+              </div>
+              <span id="billInputHelp" class="sim-bill__help">Entre R$ 100 e R$ 20.000 por mês</span>
+            </div>
+
+          </div>
+
+          <div class="sim-step__actions">
+            <button class="btn btn-outline" id="step3Back" aria-label="Voltar para o passo 2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Voltar
+            </button>
+            <button class="btn btn-primary btn-lg" id="calcBtn" aria-label="Calcular estimativa">
+              Calcular agora
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 8 16 12 12 16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /simFormArea -->
+
+      <!-- ===================================================
+           RESULTS AREA — shown after calculation
+           =================================================== -->
+      <div id="simResultsArea" class="sim-results" aria-live="polite" aria-label="Resultados do simulador solar" hidden>
+
+        <!-- Results header -->
+        <div class="sim-results__header">
+          <div>
+            <h2 class="sim-results__title">Sua estimativa personalizada</h2>
+            <p class="sim-results__subtitle">
+              Baseado nas informações fornecidas, veja o que você pode esperar de um sistema fotovoltaico.
+            </p>
+          </div>
+          <button class="btn btn-outline" id="recalcBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.27"/></svg>
+            Simular novamente
+          </button>
+        </div>
+
+        <!-- Summary tags showing user selections -->
+        <div class="sim-results__tags" id="resultTags" aria-label="Opções selecionadas"></div>
+
+        <!-- Metric Cards: 4 key results -->
+        <div class="sim-cards" id="simCards" aria-label="Resultados principais">
+
+          <div class="sim-card" id="card-size">
+            <div class="sim-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+                <line x1="12" y1="3" x2="12" y2="10"/>
+              </svg>
+            </div>
+            <div class="sim-card__body">
+              <span class="sim-card__label">Tamanho do sistema</span>
+              <span class="sim-card__value" id="result-size">—</span>
+              <span class="sim-card__unit">kWp</span>
+            </div>
+          </div>
+
+          <div class="sim-card" id="card-panels">
+            <div class="sim-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="9" height="9"/>
+                <rect x="13" y="7" width="9" height="9"/>
+                <line x1="2" y1="11.5" x2="11" y2="11.5"/>
+                <line x1="13" y1="11.5" x2="22" y2="11.5"/>
+              </svg>
+            </div>
+            <div class="sim-card__body">
+              <span class="sim-card__label">Número de painéis</span>
+              <span class="sim-card__value" id="result-panels">—</span>
+              <span class="sim-card__unit">painéis 600W</span>
+            </div>
+          </div>
+
+          <div class="sim-card sim-card--highlight" id="card-savings">
+            <div class="sim-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <div class="sim-card__body">
+              <span class="sim-card__label">Economia mensal estimada</span>
+              <span class="sim-card__value" id="result-savings">—</span>
+              <span class="sim-card__unit">por mês</span>
+            </div>
+          </div>
+
+          <div class="sim-card" id="card-payback">
+            <div class="sim-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="sim-card__body">
+              <span class="sim-card__label">Payback estimado</span>
+              <span class="sim-card__value" id="result-payback">—</span>
+              <span class="sim-card__unit">anos</span>
+            </div>
+          </div>
+
+          <div class="sim-card sim-card--cost" id="card-cost">
+            <div class="sim-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+            </div>
+            <div class="sim-card__body">
+              <span class="sim-card__label">Custo estimado do sistema</span>
+              <span class="sim-card__value" id="result-cost">—</span>
+              <span class="sim-card__unit">instalação completa</span>
+            </div>
+          </div>
+
+        </div><!-- /sim-cards -->
+
+        <!-- Charts -->
+        <div class="sim-charts">
+
+          <!-- Chart 1: Bar chart — cumulative savings over 25 years -->
+          <div class="sim-chart-card">
+            <h3 class="sim-chart-card__title">Economia acumulada ao longo dos anos</h3>
+            <p class="sim-chart-card__desc">Projeção de 25 anos de economia mensal com o sistema fotovoltaico.</p>
+            <div class="sim-chart-canvas-wrap">
+              <canvas id="savingsChart" role="img" aria-label="Gráfico de barras: economia acumulada ao longo de 25 anos com linha de payback"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Doughnut chart — CO2 environmental impact -->
+          <div class="sim-chart-card">
+            <h3 class="sim-chart-card__title">Impacto ambiental</h3>
+            <p class="sim-chart-card__desc">CO₂ evitado por ano versus emissão doméstica média (1.500 kg/ano).</p>
+            <div class="sim-chart-canvas-wrap sim-chart-canvas-wrap--doughnut">
+              <canvas id="co2Chart" role="img" aria-label="Gráfico de rosca: CO2 evitado versus emissão doméstica média"></canvas>
+            </div>
+            <div class="sim-chart-legend" id="co2Legend" aria-label="Legenda do gráfico de impacto ambiental"></div>
+          </div>
+
+        </div><!-- /sim-charts -->
+
+        <!-- Disclaimer — always visible below results -->
+        <div class="sim-disclaimer" role="note" aria-label="Aviso sobre estimativas do simulador">
+          <div class="sim-disclaimer__icon" aria-hidden="true">⚠️</div>
+          <p class="sim-disclaimer__text">
+            Estes valores são apenas estimativas baseadas em médias de mercado.
+            O orçamento real pode variar conforme o tipo de instalação, equipamentos
+            escolhidos e condições do local. Entre em contato com a MN Solar para
+            um orçamento personalizado e gratuito.
+          </p>
+        </div>
+
+        <!-- CTA button -->
+        <div class="sim-cta">
+          <a
+            href="https://wa.me/5535988982793"
+            class="btn btn-whatsapp btn-lg sim-cta__btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Solicitar orçamento gratuito pelo WhatsApp da MN Solar"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Solicitar orçamento gratuito
+          </a>
+          <p class="sim-cta__note">Nossa equipe entra em contato em até 24 horas.</p>
+        </div>
+
+      </div><!-- /simResultsArea -->
+
+    </div><!-- /sim-wrapper -->
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+
+      <!-- Brand column -->
+      <div>
+        <a href="../index.html" class="footer__brand-logo" aria-label="MN Solar — Voltar ao início">
+          <img src="../assets/images/logo.png" class="footer__brand-img" alt="MN Solar" />
+          <span class="footer__brand-name">MN <span>Solar</span></span>
+        </a>
+        <p class="footer__description">
+          Especialistas em Energia Fotovoltaica, Aquecedor Solar, Climatização
+          e Eletricista no Sul de Minas Gerais. Qualidade e confiança em cada instalação.
+        </p>
+        <div class="footer__social" aria-label="Redes sociais da MN Solar">
+          <a href="https://www.instagram.com/altemir_sebastiao_alberto/" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram da MN Solar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/5535988982793" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da MN Solar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Nav links column -->
+      <div>
+        <h3 class="footer__heading">Navegação</h3>
+        <ul class="footer__links">
+          <li><a href="../index.html#inicio"   class="footer__link">Início</a></li>
+          <li><a href="../index.html#sobre"    class="footer__link">Sobre</a></li>
+          <li><a href="../index.html#servicos" class="footer__link">Serviços</a></li>
+          <li><a href="como-funciona.html"     class="footer__link">Como Funciona</a></li>
+          <li><a href="simulador.html"         class="footer__link">Simulador</a></li>
+          <li><a href="../index.html#contato"  class="footer__link">Contato</a></li>
+        </ul>
+      </div>
+
+      <!-- Services column -->
+      <div>
+        <h3 class="footer__heading">Serviços</h3>
+        <ul class="footer__links">
+          <li><a href="../index.html#servicos" class="footer__link">Energia Fotovoltaica</a></li>
+          <li><a href="../index.html#servicos" class="footer__link">Aquecedor Solar</a></li>
+          <li><a href="../index.html#servicos" class="footer__link">Climatização</a></li>
+          <li><a href="../index.html#servicos" class="footer__link">Eletricista</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact column -->
+      <div>
+        <h3 class="footer__heading">Contato</h3>
+        <div>
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            <a href="https://wa.me/5535988982793" class="footer__contact-link" target="_blank" rel="noopener noreferrer">(35) 98898-2793</a>
+          </div>
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.48 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <a href="tel:+5535998618693" class="footer__contact-link">(35) 99861-8693</a>
+          </div>
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Rua Palmeiras, 135, Primavera — Serrania/MG</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2024 MN Solar. Todos os direitos reservados.</p>
+      <p class="footer__copyright">Desenvolvido com foco em qualidade e resultado.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp floating button -->
+<a
+  href="https://wa.me/5535988982793"
+  class="whatsapp-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Fale com a MN Solar pelo WhatsApp"
+>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script src="../js/simulador.js" defer></script>
+<script src="../js/main.js" defer></script>
+</body>
+</html>

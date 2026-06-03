@@ -261,63 +261,6 @@
 }
 
 /* ==========================================================================
-   CTA BANNER
-   ========================================================================== */
-
-.cta-banner {
-  background: linear-gradient(135deg, var(--color-secondary) 0%, #2d2d2d 100%);
-  padding-block: var(--space-16);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Decorative accent line */
-.cta-banner::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
-}
-
-.cta-banner__inner {
-  text-align: center;
-  position: relative;
-  z-index: 1;
-}
-
-.cta-banner__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 3rem);
-  font-weight: var(--font-weight-bold);
-  color: #ffffff;
-  margin-bottom: var(--space-4);
-  line-height: var(--line-height-tight);
-}
-
-.cta-banner__title span {
-  color: var(--color-primary);
-}
-
-.cta-banner__subtitle {
-  font-size: var(--font-size-lg);
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: var(--space-8);
-  max-width: 52ch;
-  margin-inline: auto;
-  line-height: var(--line-height-relaxed);
-}
-
-.cta-banner__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  justify-content: center;
-}
-
-/* ==========================================================================
    CONTATO (CONTACT) SECTION
    ========================================================================== */
 
