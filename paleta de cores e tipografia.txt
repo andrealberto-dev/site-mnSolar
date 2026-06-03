@@ -1,0 +1,22 @@
+Paleta de cores
+
+Primary: #3DBE5A (Verde Solar)
+
+Secondary: #1A1A1A (Preto Técnico)
+
+Accent: #F07020 (Laranja Sol)
+
+Background: #F5F7F2 (Branco Natural)
+
+Text: #1E2A22 (Verde Escuro)
+
+Tipografia
+
+Display — títulos
+
+Barlow
+
+
+Body — textos corridos
+
+Inter
