@@ -856,6 +856,14 @@
 .sim-cta__btn {
   font-size: var(--font-size-base);
   padding: 1rem 2.2rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+@media (min-width: 480px) {
+  .sim-cta__btn {
+    width: auto;
+  }
 }
 
 .sim-cta__note {
