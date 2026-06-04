@@ -198,27 +198,34 @@ const initContactForm = () => {
       mensagem: sanitizeInput(fields.message.value),
     };
 
-    // Disable button during "submission"
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando...';
+    // Build WhatsApp message with the form data
+    const message = [
+      '👋 Olá, MN Solar! Gostaria de solicitar um orçamento.',
+      '',
+      `👤 Nome: ${payload.nome}`,
+      `📧 E-mail: ${payload.email}`,
+      `📱 Telefone: ${payload.telefone}`,
+      `🔧 Serviço: ${payload.servico}`,
+      `💬 Mensagem: ${payload.mensagem}`,
+    ].join('\n');
 
-    /**
-     * Simulated async submission.
-     * In production, replace with a real fetch() to your backend endpoint.
-     * Never handle form data entirely on the client side.
-     */
-    setTimeout(() => {
-      console.info('Formulário pronto para envio:', payload);
+    const waUrl = `https://wa.me/5535988982793?text=${encodeURIComponent(message)}`;
 
-      form.reset();
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Enviar Mensagem';
+    form.reset();
 
-      if (successMsg) {
-        successMsg.classList.add('visible');
-        setTimeout(() => successMsg.classList.remove('visible'), 6000);
-      }
-    }, 1200);
+    if (successMsg) {
+      successMsg.classList.add('visible');
+      setTimeout(() => successMsg.classList.remove('visible'), 6000);
+    }
+
+    // Open WhatsApp via anchor click to bypass popup blockers
+    const link = document.createElement('a');
+    link.href = waUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   });
 };
 
