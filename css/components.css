@@ -622,6 +622,7 @@
 .footer__copyright {
   font-size: var(--font-size-xs);
   color: rgba(255, 255, 255, 0.4);
+  text-align: center;
 }
 
 /* ==========================================================================
